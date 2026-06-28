@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="page-title">Bills</h2>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Patient</th>
+<th>Total</th>
+<th>Balance</th>
+</tr>
+
+{% for b in data %}
+<tr class="fade-row">
+<td>{{ b[0] }}</td>
+<td>{{ b[1] }}</td>
+<td>{{ b[2] }}</td>
+<td>{{ b[3] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

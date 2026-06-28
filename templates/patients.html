@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Patients</h2>
+
+<form method="GET">
+   <input type="text" name="search" placeholder="Search patient...">
+   <button>Search</button>
+</form>
+
+<table>
+<tr>
+<th>ID</th><th>Name</th><th>Phone</th>
+</tr>
+
+{% for p in data %}
+<tr>
+<td>{{ p[0] }}</td>
+<td>
+<a href="/patient/{{ p[0] }}">
+{{ p[1] }} {{ p[2] }}
+</a>
+</td><td>{{ p[3] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

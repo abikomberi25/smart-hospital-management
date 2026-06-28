@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="page-title">Nurse Profile</h1>
+
+<div class="profile-grid">
+
+<div class="card">
+<h3>Basic Info</h3>
+<p>{{ nurse[0] }} {{ nurse[1] }}</p>
+<p>Department: {{ nurse[2] }}</p>
+</div>
+
+<div class="card">
+<h3>Assigned Patients</h3>
+{% for p in patients %}
+<p>{{ p[0] }} - {{ p[1] }}</p>
+{% endfor %}
+</div>
+
+</div>
+
+{% endblock %}

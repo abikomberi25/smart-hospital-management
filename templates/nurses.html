@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="page-title">Nurses</h2>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+</tr>
+
+{% for n in data %}
+<tr>
+<td>{{ n[0] }}</td>
+<td>
+<a href="/nurse/{{ n[0] }}">
+{{ n[1] }} {{ n[2] }}
+</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

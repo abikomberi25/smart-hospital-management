@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="page-title">🔥 High Value Patients</h2>
+
+<table>
+<tr>
+<th>Patient ID</th>
+<th>First Name</th>
+</tr>
+
+{% for p in data %}
+<tr class="fade-row">
+<td>{{ p[0] }}</td>
+<td>{{ p[1] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

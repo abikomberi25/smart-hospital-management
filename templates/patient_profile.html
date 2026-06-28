@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="page-title">Patient Profile</h1>
+
+<div class="profile-grid">
+
+<div class="card">
+<h3>Basic Info</h3>
+<p><b>Name:</b> {{ patient[1] }} {{ patient[2] }}</p>
+<p><b>Blood:</b> {{ patient[4] }}</p>
+<p><b>Condition:</b> {{ patient[7] }}</p>
+</div>
+
+<div class="card">
+<h3>Appointments ({{ visit_count }})</h3>
+{% for a in appointments %}
+<p>{{ a[0] }} - {{ a[1] }} {{ a[2] }}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Insurance</h3>
+<p>{{ insurance[4] }} - {{ insurance[5] }}</p>
+<p>Coverage: {{ insurance[7] }}</p>
+</div>
+
+<div class="card">
+<h3>Emergency Contact</h3>
+<p>{{ contact[1] }} ({{ contact[3] }})</p>
+<p>{{ contact[2] }}</p>
+</div>
+
+<div class="card">
+<h3>Medical History</h3>
+<p>Allergies: {{ history[2] }}</p>
+<p>Conditions: {{ history[3] }}</p>
+</div>
+
+<div class="card">
+<h3>Prescriptions</h3>
+{% for p in prescriptions %}
+<p>{{ p[0] }} ({{ p[1] }}) - {{ p[2] }}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Lab Tests</h3>
+{% for l in labs %}
+<p>₹{{ l[0] }} - {{ l[1] }}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Room</h3>
+<p>{{ room[1] }} - ₹{{ room[3] }}</p>
+</div>
+
+<div class="card">
+<h3>Bills</h3>
+{% for b in bills %}
+<p>Total: ₹{{ b[6] }} | Balance: ₹{{ b[8] }}</p>
+{% endfor %}
+</div>
+
+</div>
+
+{% endblock %}

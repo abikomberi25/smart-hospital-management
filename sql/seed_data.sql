@@ -1,0 +1,357 @@
+-- ============================================================
+-- Smart Hospital Resource Management System
+-- Seed Data (sample dataset for testing/demo purposes)
+-- Database: PostgreSQL 15+
+-- Run after schema.sql and triggers.sql
+-- ============================================================
+
+-- ── DEPARTMENT ──────────────────────────────────────────────
+INSERT INTO Department (Dept_ID, Dept_Head, Dept_Name, Emp_Count) VALUES
+(1,  'Dr. Ramesh',   'Cardiology',   12),
+(2,  'Dr. Priya',    'Neurology',    10),
+(3,  'Dr. Anil',     'Orthopedics',   8),
+(4,  'Dr. Sunita',   'Pediatrics',   15),
+(5,  'Dr. Kiran',    'Oncology',      9),
+(6,  'Dr. Meena',    'Radiology',     7),
+(7,  'Dr. Suresh',   'Pathology',     6),
+(8,  'Dr. Kavitha',  'Gynecology',   11),
+(9,  'Dr. Vijay',    'Dermatology',   5),
+(10, 'Dr. Lakshmi',  'ENT',           6);
+
+-- ── STAFF ────────────────────────────────────────────────────
+INSERT INTO Staff (Emp_ID, Emp_FName, Emp_LName, Date_Joining, Date_Seperation, Emp_Type, Email, Address, Dept_ID, SSN) VALUES
+(101, 'Arjun',    'Kumar',    '2018-03-01', NULL,         'Doctor',  'arjun.kumar@hospital.com',    '12 MG Road, Coimbatore',      1, 100001),
+(102, 'Priya',    'Sharma',   '2019-07-15', NULL,         'Doctor',  'priya.sharma@hospital.com',   '45 Anna Nagar, Chennai',      2, 100002),
+(103, 'Ravi',     'Verma',    '2017-11-20', NULL,         'Doctor',  'ravi.verma@hospital.com',     '78 Nehru St, Madurai',        3, 100003),
+(104, 'Sunita',   'Patel',    '2020-01-10', NULL,         'Doctor',  'sunita.patel@hospital.com',   '23 Gandhi Rd, Trichy',        4, 100004),
+(105, 'Kiran',    'Nair',     '2016-06-05', NULL,         'Doctor',  'kiran.nair@hospital.com',     '56 Patel Nagar, Coimbatore',  5, 100005),
+(106, 'Meena',    'Reddy',    '2021-04-18', NULL,         'Doctor',  'meena.reddy@hospital.com',    '90 Rajaji St, Salem',         6, 100006),
+(107, 'Suresh',   'Babu',     '2015-09-30', NULL,         'Doctor',  'suresh.babu@hospital.com',    '34 Lal Bahadur Nagar, CBE',   7, 100007),
+(108, 'Kavitha',  'Menon',    '2018-12-01', NULL,         'Doctor',  'kavitha.menon@hospital.com',  '67 Bharathi Park, Coimbatore',8, 100008),
+(109, 'Vijay',    'Singh',    '2022-02-14', NULL,         'Doctor',  'vijay.singh@hospital.com',    '11 Rose St, Erode',           9, 100009),
+(110, 'Lakshmi',  'Iyer',     '2019-08-22', NULL,         'Doctor',  'lakshmi.iyer@hospital.com',   '22 Kamarajar Rd, Tirupur',   10, 100010),
+(111, 'Anitha',   'Raj',      '2020-05-11', NULL,         'Nurse',   'anitha.raj@hospital.com',     '15 Sathy Rd, Coimbatore',     1, 100011),
+(112, 'Bharathi', 'Devi',     '2021-03-25', NULL,         'Nurse',   'bharathi.devi@hospital.com',  '28 Cross St, Chennai',        2, 100012),
+(113, 'Chitra',   'Mohan',    '2019-10-08', NULL,         'Nurse',   'chitra.mohan@hospital.com',   '39 Main Rd, Madurai',         3, 100013),
+(114, 'Divya',    'Pillai',   '2022-07-19', NULL,         'Nurse',   'divya.pillai@hospital.com',   '50 Park Ave, Trichy',         4, 100014),
+(115, 'Eswari',   'Nathan',   '2018-01-30', NULL,         'Nurse',   'eswari.nathan@hospital.com',  '61 West Rd, Coimbatore',      5, 100015),
+(116, 'Fathima',  'Beevi',    '2020-11-15', NULL,         'Nurse',   'fathima.beevi@hospital.com',  '72 North St, Salem',          6, 100016),
+(117, 'Geetha',   'Subramaniam','2017-06-20',NULL,        'Nurse',   'geetha.s@hospital.com',       '83 South Rd, Erode',          7, 100017),
+(118, 'Hema',     'Krishnan', '2021-09-05', NULL,         'Nurse',   'hema.krishnan@hospital.com',  '94 East St, Tirupur',         8, 100018),
+(119, 'Indira',   'Doss',     '2023-01-12', NULL,         'Nurse',   'indira.doss@hospital.com',    '105 Hill Rd, CBE',            9, 100019),
+(120, 'Janaki',   'Rajan',    '2016-04-28', NULL,         'Nurse',   'janaki.rajan@hospital.com',   '116 Lake View, Coimbatore',  10, 100020);
+
+-- ── DOCTOR ───────────────────────────────────────────────────
+INSERT INTO Doctor (Doctor_ID, Qualifications, Emp_ID, Specialization, Dept_ID) VALUES
+(201, 'MBBS,MD',    101, 'Cardiologist',  1),
+(202, 'MBBS,DM',    102, 'Neurologist',   2),
+(203, 'MBBS,MS',    103, 'Orthopedic',    3),
+(204, 'MBBS,DCH',   104, 'Pediatrician',  4),
+(205, 'MBBS,MD',    105, 'Oncologist',    5),
+(206, 'MBBS,DMRD',  106, 'Radiologist',   6),
+(207, 'MBBS,MD',    107, 'Pathologist',   7),
+(208, 'MBBS,MS',    108, 'Gynecologist',  8),
+(209, 'MBBS,DVD',   109, 'Dermatologist', 9),
+(210, 'MBBS,MS',    110, 'ENT Surgeon',  10);
+
+-- ── PATIENT ──────────────────────────────────────────────────
+INSERT INTO Patient (Patient_ID, Patient_FName, Patient_LName, Phone, Blood_Type, Email, Gender, Condition_, Admission_Date, Discharge_Date) VALUES
+(1,  'Aarav',    'Shah',       '9876543210', 'A+',  'aarav.shah@gmail.com',      'Male',   'Hypertension',       '2024-01-05', '2024-01-10'),
+(2,  'Bala',     'Murugan',    '9876543211', 'B+',  'bala.m@gmail.com',          'Male',   'Diabetes',           '2024-01-08', '2024-01-15'),
+(3,  'Chitra',   'Lakshmi',    '9876543212', 'O+',  'chitra.l@gmail.com',        'Female', 'Fracture',           '2024-01-10', '2024-01-20'),
+(4,  'Deepak',   'Nair',       '9876543213', 'AB+', 'deepak.n@gmail.com',        'Male',   'Appendicitis',       '2024-01-12', '2024-01-17'),
+(5,  'Ezhil',    'Arasan',     '9876543214', 'A-',  'ezhil.a@gmail.com',         'Male',   'Pneumonia',          '2024-01-15', '2024-01-22'),
+(6,  'Fathima',  'Nisha',      '9876543215', 'B-',  'fathima.n@gmail.com',       'Female', 'Anemia',             '2024-01-18', '2024-01-25'),
+(7,  'Ganesh',   'Prabhu',     '9876543216', 'O-',  'ganesh.p@gmail.com',        'Male',   'Asthma',             '2024-01-20', '2024-01-27'),
+(8,  'Hema',     'Sundaram',   '9876543217', 'AB-', 'hema.s@gmail.com',          'Female', 'Migraine',           '2024-01-22', '2024-01-29'),
+(9,  'Iyyappan', 'Vel',        '9876543218', 'A+',  'iyyappan.v@gmail.com',      'Male',   'Kidney Stone',       '2024-02-01', '2024-02-08'),
+(10, 'Jaya',     'Priya',      '9876543219', 'B+',  'jaya.p@gmail.com',          'Female', 'Thyroid',            '2024-02-03', '2024-02-10'),
+(11, 'Karthik',  'Raja',       '9876543220', 'O+',  'karthik.r@gmail.com',       'Male',   'Dengue',             '2024-02-05', '2024-02-12'),
+(12, 'Lavanya',  'Krishnan',   '9876543221', 'AB+', 'lavanya.k@gmail.com',       'Female', 'UTI',                '2024-02-07', '2024-02-14'),
+(13, 'Manoj',    'Selvam',     '9876543222', 'A-',  'manoj.s@gmail.com',         'Male',   'Gastritis',          '2024-02-10', '2024-02-17'),
+(14, 'Nithya',   'Devi',       '9876543223', 'B-',  'nithya.d@gmail.com',        'Female', 'Hypertension',       '2024-02-12', '2024-02-19'),
+(15, 'Om',       'Prakash',    '9876543224', 'O+',  'om.p@gmail.com',            'Male',   'Arthritis',          '2024-02-14', '2024-02-21'),
+(16, 'Pavithra', 'Rajan',      '9876543225', 'A+',  'pavithra.r@gmail.com',      'Female', 'Anemia',             '2024-02-16', '2024-02-23'),
+(17, 'Qasim',    'Ali',        '9876543226', 'B+',  'qasim.a@gmail.com',         'Male',   'Diabetes',           '2024-02-18', '2024-02-25'),
+(18, 'Ranjitha', 'Mohan',      '9876543227', 'O-',  'ranjitha.m@gmail.com',      'Female', 'Migraine',           '2024-02-20', '2024-02-27'),
+(19, 'Senthil',  'Kumar',      '9876543228', 'AB+', 'senthil.k@gmail.com',       'Male',   'Fracture',           '2024-03-01', '2024-03-10'),
+(20, 'Tamilarasi','Vel',       '9876543229', 'A+',  'tamilarasi.v@gmail.com',    'Female', 'Thyroid',            '2024-03-03', '2024-03-10'),
+(21, 'Udhay',    'Prakash',    '9876543230', 'B-',  'udhay.p@gmail.com',         'Male',   'Asthma',             '2024-03-05', '2024-03-12'),
+(22, 'Valli',    'Ammal',      '9876543231', 'O+',  'valli.a@gmail.com',         'Female', 'Hypertension',       '2024-03-07', '2024-03-14'),
+(23, 'Waqar',    'Ahmed',      '9876543232', 'A+',  'waqar.a@gmail.com',         'Male',   'Pneumonia',          '2024-03-09', '2024-03-16'),
+(24, 'Xavier',   'Francis',    '9876543233', 'AB-', 'xavier.f@gmail.com',        'Male',   'Dengue',             '2024-03-11', '2024-03-18'),
+(25, 'Yamini',   'Subramani',  '9876543234', 'B+',  'yamini.s@gmail.com',        'Female', 'Gastritis',          '2024-03-13', '2024-03-20'),
+(26, 'Zara',     'Banu',       '9876543235', 'O+',  'zara.b@gmail.com',          'Female', 'Anemia',             '2024-03-15', '2024-03-22'),
+(27, 'Akash',    'Suresh',     '9876543236', 'A-',  'akash.s@gmail.com',         'Male',   'Kidney Stone',       '2024-03-17', '2024-03-24'),
+(28, 'Brindha',  'Doss',       '9876543237', 'B+',  'brindha.d@gmail.com',       'Female', 'UTI',                '2024-03-19', '2024-03-26'),
+(29, 'Chandru',  'Pillai',     '9876543238', 'O-',  'chandru.p@gmail.com',       'Male',   'Arthritis',          '2024-03-21', '2024-03-28'),
+(30, 'Dhanalakshmi','Raj',     '9876543239', 'AB+', 'dhana.r@gmail.com',         'Female', 'Diabetes',           '2024-03-23', '2024-03-30'),
+(31, 'Elan',     'Chezhiyan',  '9876543240', 'A+',  'elan.c@gmail.com',          'Male',   'Hypertension',       '2024-04-01', '2024-04-08'),
+(32, 'Gayathri', 'Natarajan',  '9876543241', 'B-',  'gayathri.n@gmail.com',      'Female', 'Migraine',           '2024-04-03', '2024-04-10'),
+(33, 'Hari',     'Krishnaswamy','9876543242','O+',  'hari.k@gmail.com',          'Male',   'Appendicitis',       '2024-04-05', '2024-04-12'),
+(34, 'Indhumathi','Sekar',     '9876543243', 'AB+', 'indu.s@gmail.com',          'Female', 'Fracture',           '2024-04-07', '2024-04-14'),
+(35, 'Jeevan',   'Anand',      '9876543244', 'A+',  'jeevan.a@gmail.com',        'Male',   'Pneumonia',          '2024-04-09', '2024-04-16'),
+(36, 'Kamala',   'Devi',       '9876543245', 'B+',  'kamala.d@gmail.com',        'Female', 'Thyroid',            '2024-04-11', '2024-04-18'),
+(37, 'Loganathan','Murugan',   '9876543246', 'O-',  'logan.m@gmail.com',         'Male',   'Gastritis',          '2024-04-13', '2024-04-20'),
+(38, 'Malathi',  'Ravi',       '9876543247', 'A-',  'malathi.r@gmail.com',       'Female', 'Anemia',             '2024-04-15', '2024-04-22'),
+(39, 'Naveen',   'Kumar',      '9876543248', 'B+',  'naveen.k@gmail.com',        'Male',   'Diabetes',           '2024-04-17', '2024-04-24'),
+(40, 'Oviya',    'Priya',      '9876543249', 'O+',  'oviya.p@gmail.com',         'Female', 'UTI',                '2024-04-19', '2024-04-26'),
+(41, 'Pandi',    'Murugesan',  '9876543250', 'AB-', 'pandi.m@gmail.com',         'Male',   'Dengue',             '2024-05-01', '2024-05-08'),
+(42, 'Rajeshwari','Natarajan', '9876543251', 'A+',  'rajeshwari.n@gmail.com',    'Female', 'Hypertension',       '2024-05-03', '2024-05-10'),
+(43, 'Sakthivel','Perumal',    '9876543252', 'B-',  'sakthi.p@gmail.com',        'Male',   'Arthritis',          '2024-05-05', '2024-05-12'),
+(44, 'Thenmozhi','Arumugam',   '9876543253', 'O+',  'thenmo.a@gmail.com',        'Female', 'Asthma',             '2024-05-07', '2024-05-14'),
+(45, 'Ulaganathan','Samy',     '9876543254', 'A+',  'ulagan.s@gmail.com',        'Male',   'Kidney Stone',       '2024-05-09', '2024-05-16'),
+(46, 'Vasantha', 'Kumari',     '9876543255', 'B+',  'vasantha.k@gmail.com',      'Female', 'Migraine',           '2024-05-11', '2024-05-18'),
+(47, 'Venkatesh','Babu',       '9876543256', 'O-',  'venkat.b@gmail.com',        'Male',   'Fracture',           '2024-05-13', '2024-05-20'),
+(48, 'Yazhini',  'Selvam',     '9876543257', 'AB+', 'yazhini.s@gmail.com',       'Female', 'Gastritis',          '2024-05-15', '2024-05-22'),
+(49, 'Zubair',   'Khan',       '9876543258', 'A-',  'zubair.k@gmail.com',        'Male',   'Pneumonia',          '2024-05-17', '2024-05-24'),
+(50, 'Abinaya',  'Devi',       '9876543259', 'B+',  'abinaya.d@gmail.com',       'Female', 'Thyroid',            '2024-05-19', '2024-05-26');
+
+-- ── NURSE ────────────────────────────────────────────────────
+INSERT INTO Nurse (Nurse_ID, Patient_ID, Emp_ID, Dept_ID) VALUES
+(301, 1,  111, 1), (302, 2,  112, 2), (303, 3,  113, 3),
+(304, 4,  114, 4), (305, 5,  115, 5), (306, 6,  116, 6),
+(307, 7,  117, 7), (308, 8,  118, 8), (309, 9,  119, 9),
+(310, 10, 120, 10),(311, 11, 111, 1), (312, 12, 112, 2),
+(313, 13, 113, 3), (314, 14, 114, 4), (315, 15, 115, 5),
+(316, 16, 116, 6), (317, 17, 117, 7), (318, 18, 118, 8),
+(319, 19, 119, 9), (320, 20, 120, 10);
+
+-- ── EMERGENCY_CONTACT ────────────────────────────────────────
+INSERT INTO Emergency_Contact (Contact_ID, Contact_Name, Phone, Relation, Patient_ID) VALUES
+(401, 'Raj Shah',        '9000000001', 'Father',   1),
+(402, 'Selvi Murugan',   '9000000002', 'Mother',   2),
+(403, 'Anbu Lakshmi',    '9000000003', 'Spouse',   3),
+(404, 'Suma Nair',       '9000000004', 'Mother',   4),
+(405, 'Mani Arasan',     '9000000005', 'Father',   5),
+(406, 'Rafi Nisha',      '9000000006', 'Spouse',   6),
+(407, 'Veni Prabhu',     '9000000007', 'Mother',   7),
+(408, 'Kumar Sundaram',  '9000000008', 'Spouse',   8),
+(409, 'Malar Vel',       '9000000009', 'Sister',   9),
+(410, 'Balu Priya',      '9000000010', 'Father',  10),
+(411, 'Viji Raja',       '9000000011', 'Mother',  11),
+(412, 'Saro Krishnan',   '9000000012', 'Father',  12),
+(413, 'Kamla Selvam',    '9000000013', 'Mother',  13),
+(414, 'Ramu Devi',       '9000000014', 'Spouse',  14),
+(415, 'Siva Prakash',    '9000000015', 'Son',     15),
+(416, 'Nathan Rajan',    '9000000016', 'Father',  16),
+(417, 'Begum Ali',       '9000000017', 'Mother',  17),
+(418, 'Pandian Mohan',   '9000000018', 'Father',  18),
+(419, 'Rani Kumar',      '9000000019', 'Mother',  19),
+(420, 'Subu Vel',        '9000000020', 'Spouse',  20);
+
+-- ── PAYROLL ──────────────────────────────────────────────────
+INSERT INTO Payroll (Account_No, Salary, Bonus, Emp_ID, IBAN) VALUES
+('ACC10001', 120000.00, 15000.00, 101, 'IN00HDFC10001'),
+('ACC10002', 115000.00, 12000.00, 102, 'IN00HDFC10002'),
+('ACC10003', 110000.00, 11000.00, 103, 'IN00ICIC10003'),
+('ACC10004', 108000.00, 10000.00, 104, 'IN00ICIC10004'),
+('ACC10005', 125000.00, 16000.00, 105, 'IN00SBIN10005'),
+('ACC10006', 105000.00,  9000.00, 106, 'IN00SBIN10006'),
+('ACC10007', 100000.00,  8500.00, 107, 'IN00AXIS10007'),
+('ACC10008', 112000.00, 11500.00, 108, 'IN00AXIS10008'),
+('ACC10009',  95000.00,  7500.00, 109, 'IN00KOTAK10009'),
+('ACC10010', 107000.00, 10000.00, 110, 'IN00KOTAK10010'),
+('ACC10011',  55000.00,  4000.00, 111, 'IN00HDFC10011'),
+('ACC10012',  52000.00,  3500.00, 112, 'IN00HDFC10012'),
+('ACC10013',  53000.00,  3700.00, 113, 'IN00ICIC10013'),
+('ACC10014',  51000.00,  3200.00, 114, 'IN00ICIC10014'),
+('ACC10015',  54000.00,  4100.00, 115, 'IN00SBIN10015'),
+('ACC10016',  50000.00,  3000.00, 116, 'IN00SBIN10016'),
+('ACC10017',  56000.00,  4200.00, 117, 'IN00AXIS10017'),
+('ACC10018',  52000.00,  3600.00, 118, 'IN00AXIS10018'),
+('ACC10019',  48000.00,  2800.00, 119, 'IN00KOTAK10019'),
+('ACC10020',  57000.00,  4500.00, 120, 'IN00KOTAK10020');
+
+-- ── INSURANCE ────────────────────────────────────────────────
+INSERT INTO Insurance (Policy_Number, Patient_ID, Ins_Code, End_Date, Provider, Plan, Co_Pay, Coverage, Maternity, Dental, Optical) VALUES
+('POL001', 1,  'IC001', '2025-12-31', 'Star Health',  'Gold',    500.00,  'Full',    FALSE, TRUE,  TRUE),
+('POL002', 2,  'IC002', '2025-06-30', 'HDFC Ergo',    'Silver',  750.00,  'Partial', FALSE, FALSE, TRUE),
+('POL003', 3,  'IC003', '2026-03-31', 'United India', 'Platinum',300.00,  'Full',    TRUE,  TRUE,  TRUE),
+('POL004', 4,  'IC004', '2025-09-30', 'New India',    'Basic',   1000.00, 'Partial', FALSE, FALSE, FALSE),
+('POL005', 5,  'IC005', '2026-01-31', 'ICICI Lombard','Gold',    500.00,  'Full',    FALSE, TRUE,  FALSE),
+('POL006', 6,  'IC006', '2025-11-30', 'Star Health',  'Silver',  750.00,  'Partial', TRUE,  FALSE, TRUE),
+('POL007', 7,  'IC007', '2026-02-28', 'HDFC Ergo',    'Gold',    500.00,  'Full',    FALSE, TRUE,  TRUE),
+('POL008', 8,  'IC008', '2025-08-31', 'United India', 'Basic',   1000.00, 'Partial', TRUE,  FALSE, FALSE),
+('POL009', 9,  'IC009', '2026-04-30', 'New India',    'Platinum',300.00,  'Full',    FALSE, TRUE,  TRUE),
+('POL010', 10, 'IC010', '2025-07-31', 'ICICI Lombard','Silver',  750.00,  'Partial', TRUE,  TRUE,  FALSE),
+('POL011', 11, 'IC011', '2026-05-31', 'Star Health',  'Gold',    500.00,  'Full',    FALSE, FALSE, TRUE),
+('POL012', 12, 'IC012', '2025-10-31', 'HDFC Ergo',    'Basic',   1000.00, 'Partial', FALSE, FALSE, FALSE),
+('POL013', 13, 'IC013', '2026-06-30', 'United India', 'Silver',  750.00,  'Full',    TRUE,  TRUE,  TRUE),
+('POL014', 14, 'IC014', '2025-12-31', 'New India',    'Gold',    500.00,  'Partial', TRUE,  FALSE, TRUE),
+('POL015', 15, 'IC015', '2026-01-31', 'ICICI Lombard','Platinum',300.00,  'Full',    FALSE, TRUE,  TRUE),
+('POL016', 16, 'IC016', '2025-09-30', 'Star Health',  'Basic',   1000.00, 'Partial', TRUE,  FALSE, FALSE),
+('POL017', 17, 'IC017', '2026-03-31', 'HDFC Ergo',    'Gold',    500.00,  'Full',    FALSE, TRUE,  TRUE),
+('POL018', 18, 'IC018', '2025-06-30', 'United India', 'Silver',  750.00,  'Partial', FALSE, TRUE,  FALSE),
+('POL019', 19, 'IC019', '2026-07-31', 'New India',    'Platinum',300.00,  'Full',    TRUE,  TRUE,  TRUE),
+('POL020', 20, 'IC020', '2025-11-30', 'ICICI Lombard','Basic',   1000.00, 'Partial', FALSE, FALSE, TRUE),
+('POL021', 21, 'IC021', '2026-02-28', 'Star Health',  'Gold',    500.00,  'Full',    FALSE, TRUE,  FALSE),
+('POL022', 22, 'IC022', '2025-08-31', 'HDFC Ergo',    'Silver',  750.00,  'Partial', TRUE,  FALSE, TRUE),
+('POL023', 23, 'IC023', '2026-04-30', 'United India', 'Gold',    500.00,  'Full',    FALSE, TRUE,  TRUE),
+('POL024', 24, 'IC024', '2025-07-31', 'New India',    'Basic',   1000.00, 'Partial', FALSE, FALSE, FALSE),
+('POL025', 25, 'IC025', '2026-05-31', 'ICICI Lombard','Platinum',300.00,  'Full',    TRUE,  TRUE,  TRUE);
+
+-- ── MEDICINE ─────────────────────────────────────────────────
+INSERT INTO Medicine (Medicine_ID, M_Name, M_Quantity, M_Cost) VALUES
+(501, 'Paracetamol',   500, 2.50),
+(502, 'Amoxicillin',   300, 15.00),
+(503, 'Metformin',     400, 8.00),
+(504, 'Atorvastatin',  250, 12.00),
+(505, 'Omeprazole',    350, 6.50),
+(506, 'Amlodipine',    200, 9.00),
+(507, 'Aspirin',       600, 1.50),
+(508, 'Ibuprofen',     450, 4.00),
+(509, 'Ciprofloxacin', 150, 18.00),
+(510, 'Pantoprazole',  280, 7.50),
+(511, 'Losartan',      220, 11.00),
+(512, 'Cetirizine',    380, 3.50),
+(513, 'Azithromycin',  180, 22.00),
+(514, 'Prednisolone',  160, 14.00),
+(515, 'Salbutamol',    130, 25.00);
+
+-- ── PRESCRIPTION ─────────────────────────────────────────────
+INSERT INTO Prescription (Prescription_ID, Patient_ID, Medicine_ID, Date, Dosage, Doctor_ID) VALUES
+(601, 1,  501, '2024-01-05', 2, 201),
+(602, 1,  504, '2024-01-05', 1, 201),
+(603, 2,  503, '2024-01-08', 2, 201),
+(604, 2,  505, '2024-01-08', 1, 201),
+(605, 3,  508, '2024-01-10', 3, 203),
+(606, 4,  502, '2024-01-12', 2, 203),
+(607, 5,  502, '2024-01-15', 2, 201),
+(608, 5,  512, '2024-01-15', 1, 201),
+(609, 6,  507, '2024-01-18', 1, 201),
+(610, 7,  515, '2024-01-20', 2, 201),
+(611, 8,  501, '2024-01-22', 2, 202),
+(612, 9,  508, '2024-02-01', 2, 201),
+(613, 10, 506, '2024-02-03', 1, 201),
+(614, 11, 502, '2024-02-05', 2, 201),
+(615, 12, 509, '2024-02-07', 2, 201),
+(616, 13, 505, '2024-02-10', 1, 201),
+(617, 14, 506, '2024-02-12', 1, 201),
+(618, 15, 514, '2024-02-14', 1, 202),
+(619, 16, 507, '2024-02-16', 1, 201),
+(620, 17, 503, '2024-02-18', 2, 201),
+(621, 18, 501, '2024-02-20', 2, 202),
+(622, 19, 508, '2024-03-01', 3, 203),
+(623, 20, 506, '2024-03-03', 1, 201),
+(624, 21, 515, '2024-03-05', 2, 201),
+(625, 22, 504, '2024-03-07', 1, 201);
+
+-- ── LAB_SCREENING ────────────────────────────────────────────
+INSERT INTO Lab_Screening (Lab_ID, Patient_ID, Technician_ID, Doctor_ID, Test_Cost, Date) VALUES
+(701, 1,  501, 201, 800.00,  '2024-01-06'),
+(702, 2,  502, 201, 1200.00, '2024-01-09'),
+(703, 3,  503, 203, 600.00,  '2024-01-11'),
+(704, 4,  504, 203, 900.00,  '2024-01-13'),
+(705, 5,  505, 201, 750.00,  '2024-01-16'),
+(706, 6,  501, 201, 500.00,  '2024-01-19'),
+(707, 7,  502, 201, 650.00,  '2024-01-21'),
+(708, 8,  503, 202, 850.00,  '2024-01-23'),
+(709, 9,  504, 201, 1100.00, '2024-02-02'),
+(710, 10, 505, 201, 700.00,  '2024-02-04'),
+(711, 11, 501, 201, 800.00,  '2024-02-06'),
+(712, 12, 502, 201, 550.00,  '2024-02-08'),
+(713, 13, 503, 201, 600.00,  '2024-02-11'),
+(714, 14, 504, 201, 700.00,  '2024-02-13'),
+(715, 15, 505, 202, 950.00,  '2024-02-15'),
+(716, 16, 501, 201, 500.00,  '2024-02-17'),
+(717, 17, 502, 201, 1200.00, '2024-02-19'),
+(718, 18, 503, 202, 800.00,  '2024-02-21'),
+(719, 19, 504, 203, 650.00,  '2024-03-02'),
+(720, 20, 505, 201, 700.00,  '2024-03-04');
+
+-- ── ROOM ─────────────────────────────────────────────────────
+INSERT INTO Room (Room_ID, Room_Type, Patient_ID, Room_Cost) VALUES
+(801, 'General Ward',    1,  500.00),
+(802, 'General Ward',    2,  500.00),
+(803, 'Semi-Private',    3,  800.00),
+(804, 'Semi-Private',    4,  800.00),
+(805, 'Private',         5, 1500.00),
+(806, 'General Ward',    6,  500.00),
+(807, 'Private',         7, 1500.00),
+(808, 'Semi-Private',    8,  800.00),
+(809, 'General Ward',    9,  500.00),
+(810, 'ICU',            10, 3000.00),
+(811, 'General Ward',   11,  500.00),
+(812, 'Semi-Private',   12,  800.00),
+(813, 'General Ward',   13,  500.00),
+(814, 'Semi-Private',   14,  800.00),
+(815, 'Private',        15, 1500.00),
+(816, 'General Ward',   16,  500.00),
+(817, 'ICU',            17, 3000.00),
+(818, 'Semi-Private',   18,  800.00),
+(819, 'Private',        19, 1500.00),
+(820, 'General Ward',   20,  500.00);
+
+-- ── MEDICAL_HISTORY ──────────────────────────────────────────
+INSERT INTO Medical_History (Record_ID, Patient_ID, Allergies, Pre_Conditions) VALUES
+(901, 1,  'Penicillin',        'Hypertension'),
+(902, 2,  'None',              'Type 2 Diabetes'),
+(903, 3,  'Dust',              'Osteoporosis'),
+(904, 4,  'Sulfa drugs',       'None'),
+(905, 5,  'None',              'Asthma'),
+(906, 6,  'Latex',             'Anemia'),
+(907, 7,  'None',              'Asthma'),
+(908, 8,  'Aspirin',           'Migraine'),
+(909, 9,  'None',              'Hypertension'),
+(910, 10, 'Shellfish',         'Thyroid'),
+(911, 11, 'None',              'None'),
+(912, 12, 'Pollen',            'UTI history'),
+(913, 13, 'None',              'Gastritis'),
+(914, 14, 'Penicillin',        'Hypertension'),
+(915, 15, 'None',              'Arthritis'),
+(916, 16, 'Dust',              'Anemia'),
+(917, 17, 'None',              'Type 2 Diabetes'),
+(918, 18, 'Aspirin',           'Migraine'),
+(919, 19, 'None',              'None'),
+(920, 20, 'Shellfish',         'Thyroid');
+
+-- ── APPOINTMENT ──────────────────────────────────────────────
+INSERT INTO Appointment (Appt_ID, Scheduled_On, Date, Time, Doctor_ID, Patient_ID) VALUES
+(1001, '2024-01-04 09:00:00', '2024-01-05', '09:00:00', 201, 1),
+(1002, '2024-01-07 10:00:00', '2024-01-08', '10:00:00', 201, 2),
+(1003, '2024-01-09 11:00:00', '2024-01-10', '11:00:00', 203, 3),
+(1004, '2024-01-11 14:00:00', '2024-01-12', '14:00:00', 203, 4),
+(1005, '2024-01-14 09:30:00', '2024-01-15', '09:30:00', 201, 5),
+(1006, '2024-01-17 11:30:00', '2024-01-18', '11:30:00', 201, 6),
+(1007, '2024-01-19 15:00:00', '2024-01-20', '15:00:00', 201, 7),
+(1008, '2024-01-21 10:30:00', '2024-01-22', '10:30:00', 202, 8),
+(1009, '2024-01-31 08:00:00', '2024-02-01', '08:00:00', 201, 9),
+(1010, '2024-02-02 13:00:00', '2024-02-03', '13:00:00', 201, 10),
+(1011, '2024-02-04 09:00:00', '2024-02-05', '09:00:00', 201, 11),
+(1012, '2024-02-06 10:00:00', '2024-02-07', '10:00:00', 201, 12),
+(1013, '2024-02-09 11:00:00', '2024-02-10', '11:00:00', 201, 13),
+(1014, '2024-02-11 14:00:00', '2024-02-12', '14:00:00', 201, 14),
+(1015, '2024-02-13 09:30:00', '2024-02-14', '09:30:00', 202, 15),
+(1016, '2024-02-15 11:30:00', '2024-02-16', '11:30:00', 201, 16),
+(1017, '2024-02-17 15:00:00', '2024-02-18', '15:00:00', 201, 17),
+(1018, '2024-02-19 10:30:00', '2024-02-20', '10:30:00', 202, 18),
+(1019, '2024-02-29 08:00:00', '2024-03-01', '08:00:00', 203, 19),
+(1020, '2024-03-02 13:00:00', '2024-03-03', '13:00:00', 201, 20);
+
+-- ── BILL ─────────────────────────────────────────────────────
+-- NOTE: Remaining_Balance values below are illustrative seed
+-- values. Once the `update_balance` trigger (see triggers.sql)
+-- is active, it will automatically overwrite this column on
+-- every new INSERT going forward.
+INSERT INTO Bill (Bill_ID, Date, Room_Cost, Test_Cost, Other_Charges, M_Cost, Total, Patient_ID, Remaining_Balance, Policy_Number) VALUES
+(1101, '2024-01-10', 2500.00,  800.00,  500.00,  200.00,  4000.00,  1,  500.00,  'POL001'),
+(1102, '2024-01-15', 3500.00, 1200.00,  700.00,  350.00,  5750.00,  2,  750.00,  'POL002'),
+(1103, '2024-01-20', 8000.00,  600.00, 1000.00,  180.00,  9780.00,  3,    0.00,  'POL003'),
+(1104, '2024-01-17', 4000.00,  900.00,  600.00,  220.00,  5720.00,  4, 1000.00,  'POL004'),
+(1105, '2024-01-22', 10500.00, 750.00, 1200.00,  400.00, 12850.00,  5,  500.00,  'POL005'),
+(1106, '2024-01-25', 3500.00,  500.00,  400.00,  120.00,  4520.00,  6,  750.00,  'POL006'),
+(1107, '2024-01-27', 10500.00, 650.00, 1100.00,  500.00, 12750.00,  7,  500.00,  'POL007'),
+(1108, '2024-01-29', 5600.00,  850.00,  700.00,  280.00,  7430.00,  8, 1000.00,  'POL008'),
+(1109, '2024-02-08', 3500.00, 1100.00,  500.00,  360.00,  5460.00,  9,  300.00,  'POL009'),
+(1110, '2024-02-10', 21000.00, 700.00, 2000.00,  200.00, 23900.00, 10,  750.00,  'POL010'),
+(1111, '2024-02-12', 3500.00,  800.00,  500.00,  220.00,  5020.00, 11,  500.00,  'POL011'),
+(1112, '2024-02-14', 5600.00,  550.00,  600.00,  140.00,  6890.00, 12, 1000.00,  'POL012'),
+(1113, '2024-02-17', 3500.00,  600.00,  400.00,  120.00,  4620.00, 13,  750.00,  'POL013'),
+(1114, '2024-02-19', 5600.00,  700.00,  600.00,  220.00,  7120.00, 14,  500.00,  'POL014'),
+(1115, '2024-02-21', 10500.00, 950.00, 1100.00,  420.00, 12970.00, 15,  300.00,  'POL015'),
+(1116, '2024-02-23', 3500.00,  500.00,  400.00,  160.00,  4560.00, 16, 1000.00,  'POL016'),
+(1117, '2024-02-25', 21000.00,1200.00, 2200.00,  500.00, 24900.00, 17,  500.00,  'POL017'),
+(1118, '2024-02-27', 5600.00,  800.00,  700.00,  240.00,  7340.00, 18,  750.00,  'POL018'),
+(1119, '2024-03-10', 10500.00, 650.00, 1100.00,  440.00, 12690.00, 19,  300.00,  'POL019'),
+(1120, '2024-03-10', 3500.00,  700.00,  500.00,  200.00,  4900.00, 20,  500.00,  'POL020');

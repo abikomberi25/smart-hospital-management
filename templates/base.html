@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Hospital System</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+   <h2>🏥 Hospital</h2>
+   <a href="/">Dashboard</a>
+   <a href="/patients">Patients</a>
+   <a href="/doctors">Doctors</a>
+   <a href="/nurses">Nurses</a>
+   <a href="/appointments">Appointments</a>
+   <a href="/bills">Bills</a>
+   <a href="/prescriptions">Prescriptions</a>
+<a href="/departments">Departments</a>
+<a href="/top-patients">Top Patients</a>
+</div>
+
+<div class="main">
+   {% block content %}{% endblock %}
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

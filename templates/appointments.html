@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Appointments</h2>
+
+<table>
+<tr>
+<th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th>
+</tr>
+
+{% for a in data %}
+<tr>
+<td>{{ a[0] }}</td>
+<td>{{ a[1] }}</td>
+<td>{{ a[2] }}</td>
+<td>{{ a[3] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

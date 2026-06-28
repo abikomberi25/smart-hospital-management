@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+   <div class="card">Patients: {{ patients }}</div>
+   <div class="card">Staff: {{ staff }}</div>
+   <div class="card">Appointments: {{ appointments }}</div>
+</div>
+
+{% endblock %}

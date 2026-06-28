@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="page-title">Departments Overview</h2>
+
+<div class="profile-grid">
+
+{% for d in data %}
+<div class="card">
+   <h3>{{ d[0] }}</h3>
+   <p>👨‍⚕️ Staff Count: {{ d[1] }}</p>
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="page-title">Doctor Profile</h1>
+
+<div class="profile-grid">
+
+<div class="card">
+<h3>Basic Info</h3>
+<p><b>Name:</b> {{ doctor[0] }} {{ doctor[1] }}</p>
+<p><b>Specialization:</b> {{ doctor[2] }}</p>
+<p><b>Department:</b> {{ doctor[3] }}</p>
+</div>
+
+<div class="card">
+<h3>Patients Handled ({{ patient_count }})</h3>
+{% for a in appointments %}
+<p>{{ a[0] }} - {{ a[1] }}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Prescriptions</h3>
+{% for p in prescriptions %}
+<p>{{ p[0] }} → {{ p[1] }} ({{ p[2] }})</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Lab Involvement</h3>
+{% for l in labs %}
+<p>Patient {{ l[0] }} | ₹{{ l[1] }} | {{ l[2] }}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Payroll</h3>
+<p>Salary: ₹{{ payroll[0] }}</p>
+<p>Bonus: ₹{{ payroll[1] }}</p>
+<p><b>Total:</b> ₹{{ payroll[0] + payroll[1] }}</p>
+</div>
+
+</div>
+
+{% endblock %}
